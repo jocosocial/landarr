@@ -44,9 +44,10 @@ export const HomeScreen = () => {
         The unofficial onboard social media platform of the JoCo Cruise
       </Typography>
       <Button
-        href="#/choose"
+        disabled
         variant="contained"
         sx={{
+          '&.Mui-disabled': {backgroundImage: 'none', bgcolor: 'rgba(255, 255, 255, 0.25)', color: 'rgba(255, 255, 255, 0.8)'},
           backgroundImage: 'linear-gradient(to bottom right, #ff7f00, #f05238)',
           color: 'white',
           '&:hover': {backgroundImage: 'none', bgcolor: '#ff7f00'},
@@ -56,7 +57,7 @@ export const HomeScreen = () => {
           px: {xs: 5, sm: 8},
           py: 1.5,
         }}>
-        Get Started
+        Soon™
       </Button>
       <Stack direction="row" useFlexGap spacing={2} sx={{flexWrap: 'wrap', justifyContent: 'center', mt: 3}}>
         <Button href="#/onboard" variant="contained" sx={secondaryButtonSx}>

@@ -20,15 +20,24 @@ import {helpEmail} from '../links';
 import {Page} from './Page';
 
 interface ChoiceCardProps {
-  href: string;
+  href?: string;
+  disabled?: boolean;
   image: string;
   title: string;
   description: string;
 }
 
-const ChoiceCard = ({href, image, title, description}: ChoiceCardProps) => (
-  <Card variant="outlined">
-    <CardActionArea href={href} sx={{display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 2, p: 2}}>
+const choiceActionSx = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'flex-start',
+  gap: 2,
+  p: 2,
+} as const;
+
+const ChoiceCard = ({href, disabled, image, title, description}: ChoiceCardProps) => {
+  const content = (
+    <>
       <Box
         component="img"
         src={image}
@@ -41,9 +50,23 @@ const ChoiceCard = ({href, image, title, description}: ChoiceCardProps) => (
         </Typography>
         <Typography color="text.secondary">{description}</Typography>
       </Box>
-    </CardActionArea>
-  </Card>
-);
+    </>
+  );
+
+  return (
+    <Card variant="outlined">
+      {href ? (
+        <CardActionArea href={href} disabled={disabled} sx={choiceActionSx}>
+          {content}
+        </CardActionArea>
+      ) : (
+        <CardActionArea disabled={disabled} sx={choiceActionSx}>
+          {content}
+        </CardActionArea>
+      )}
+    </Card>
+  );
+};
 
 export const ChooseScreen = () => {
   const [whyAppOpen, setWhyAppOpen] = useState(false);
@@ -68,10 +91,10 @@ export const ChooseScreen = () => {
           description="For iPhone and Android."
         />
         <ChoiceCard
-          href="#/kraken"
+          disabled
           image={kraken}
           title="The Kraken app"
-          description="For iPhone. You can't sign up with it, but it's worth downloading."
+          description="This app is not supported for the 2026 sailing at this time."
         />
         <Button onClick={() => setWhyAppOpen(true)}>Why should I use an app?</Button>
         <Alert severity="warning">

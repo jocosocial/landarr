@@ -19,6 +19,9 @@ export const Header = () => (
       <Button href={apiDocsUrl} target="_blank" rel="noopener" sx={{color: 'inherit', px: 1.5}}>
         API Docs
       </Button>
+      <Button href="https://map.twitarr.com" target="_blank" rel="noopener" sx={{color: 'inherit', px: 1.5}}>
+        Deck Plans
+      </Button>
       <IconButton
         href={githubUrl}
         target="_blank"
