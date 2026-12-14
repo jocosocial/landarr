@@ -42,25 +42,37 @@ const ChoiceCard = ({href, disabled, image, title, description}: ChoiceCardProps
         component="img"
         src={image}
         alt=""
-        sx={{width: 72, height: 72, flexShrink: 0, borderRadius: 2, objectFit: 'contain'}}
+        sx={{
+          width: 72,
+          height: 72,
+          flexShrink: 0,
+          borderRadius: 2,
+          objectFit: 'contain',
+          ...(disabled && {filter: 'grayscale(1)', opacity: 0.45}),
+        }}
       />
       <Box>
-        <Typography variant="h2" sx={{fontSize: '1.375rem', fontWeight: 600}}>
+        <Typography variant="h2" color={disabled ? 'text.disabled' : undefined} sx={{fontSize: '1.375rem', fontWeight: 600}}>
           {title}
         </Typography>
-        <Typography color="text.secondary">{description}</Typography>
+        <Typography color={disabled ? 'text.disabled' : 'text.secondary'}>{description}</Typography>
       </Box>
     </>
   );
 
+  const actionSx = {
+    ...choiceActionSx,
+    ...(disabled && {bgcolor: 'action.disabledBackground'}),
+  };
+
   return (
-    <Card variant="outlined">
+    <Card variant="outlined" sx={disabled ? {borderColor: 'action.disabled'} : undefined}>
       {href ? (
-        <CardActionArea href={href} disabled={disabled} sx={choiceActionSx}>
+        <CardActionArea href={href} disabled={disabled} sx={actionSx}>
           {content}
         </CardActionArea>
       ) : (
-        <CardActionArea disabled={disabled} sx={choiceActionSx}>
+        <CardActionArea disabled={disabled} sx={actionSx}>
           {content}
         </CardActionArea>
       )}
@@ -94,7 +106,7 @@ export const ChooseScreen = () => {
           disabled
           image={kraken}
           title="The Kraken app"
-          description="This app is not supported for the 2026 sailing at this time."
+          description="This app is not supported for the 2027 sailing at this time."
         />
         <Button onClick={() => setWhyAppOpen(true)}>Why should I use an app?</Button>
         <Alert severity="warning">
